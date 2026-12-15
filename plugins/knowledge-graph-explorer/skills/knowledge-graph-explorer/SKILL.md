@@ -4,7 +4,7 @@ description: Builds an interactive knowledge graph page for any topic, story, fi
 license: MIT
 metadata:
   author: Gufran Khurshid
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Knowledge graph explorer
@@ -13,7 +13,7 @@ By Gufran Khurshid.
 
 Turns any topic into an interactive page: entities are coloured nodes, relationships are labelled arrows, and the reader can drag, zoom, filter, search and click a node to read about it and walk its connections.
 
-The page is generic. You only write one JSON file of graph data; `scripts/build.py` validates it and fills it into `assets/template.html`. See `assets/example-3-idiots.json` for a complete worked example.
+The page is generic. You only write one JSON file of graph data; a small build script validates it and fills it into the page template. Both ship as Markdown references: `references/build-script.md` (the script) and `references/page-template.md` (the page). See `assets/example-3-idiots.json` for a complete worked example.
 
 ## Workflow
 
@@ -38,9 +38,12 @@ The page is generic. You only write one JSON file of graph data; `scripts/build.
    - Keep facts accurate and neutral. For real people, stick to public, verifiable roles and events. For sensitive plot points, describe them plainly without graphic detail.
 
 4. **Write the JSON** to a file in the working directory (schema below), then build:
-   ```bash
-   python3 <skill-dir>/scripts/build.py graph.json "<Topic> knowledge graph.html"
-   ```
+   - Read `references/build-script.md` and write its Python code block, exactly as it is, to `build_graph.py` in your working directory. Do this once per session.
+   - Run it with the graph file, the output file and this skill's folder:
+     ```bash
+     python3 build_graph.py graph.json "<Topic> knowledge graph.html" <skill-dir>
+     ```
+     The script reads the page template from `<skill-dir>/references/page-template.md` itself, so never copy the template by hand.
    The script stops with a list of errors (unknown ids, missing labels, bad colours) and prints warnings for isolated nodes or duplicate pairs. Fix and rerun until it prints `ok`.
 
 5. **Publish it** as an artifact (publish the HTML file with the artifact tool, a short title, icon `graph`). Then turn on the Expand button by declaring the page's capabilities with the artifact tool: `declare_capabilities` with `{"sample": {}, "artifact": {}}` and the version the publish returned (call `read_declaration` first if the tool asks). `sample` lets the page ask Claude for new nodes; `artifact` lets it save them into the page. When republishing a page that already has them, keep the declaration as it is. If no artifact tool exists, send the HTML file to the user instead; Expand is then hidden. Reply with one line on what the graph covers, its central finding or structure, and any facts that came from memory rather than sources. If you researched, list your sources.

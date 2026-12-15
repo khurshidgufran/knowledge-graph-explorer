@@ -16,15 +16,15 @@ In Claude Code:
 
 **Jurassic Park:** the story as a network, with the T. rex's details window open.
 
-![Jurassic Park knowledge graph](screenshots/jurassic-park.png)
+![Jurassic Park knowledge graph](https://raw.githubusercontent.com/khurshidgufran/knowledge-graph-explorer/main/docs/screenshots/jurassic-park.png)
 
 **Sholay:** heroes, villains and villagers, filtered by flashbacks or the main story.
 
-![Sholay knowledge graph](screenshots/sholay.png)
+![Sholay knowledge graph](https://raw.githubusercontent.com/khurshidgufran/knowledge-graph-explorer/main/docs/screenshots/sholay.png)
 
 **Algonquin Park food web (dark mode):** who eats what, from the sun to the eastern wolf.
 
-![Algonquin Park food web knowledge graph](screenshots/algonquin-food-web.png)
+![Algonquin Park food web knowledge graph](https://raw.githubusercontent.com/khurshidgufran/knowledge-graph-explorer/main/docs/screenshots/algonquin-food-web.png)
 
 ## What you get
 
@@ -38,7 +38,7 @@ In Claude Code:
 
 ## How it works
 
-Claude researches the topic when it needs checking, writes the graph as one JSON file, and runs `scripts/build.py`. The script validates the data and fills it into `assets/template.html`, producing one self-contained HTML page. `assets/example-3-idiots.json` is a complete worked example.
+Claude researches the topic when it needs checking and writes the graph as one JSON file. It then copies the build script from `references/build-script.md` into its working folder and runs it: the script validates the data and fills it into the page template in `references/page-template.md`, producing one self-contained HTML page. The plugin itself ships only Markdown, JSON and its icon, so every line of code is readable in those two reference files. `assets/example-3-idiots.json` is a complete worked example.
 
 ## Where it runs
 

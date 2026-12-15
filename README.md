@@ -6,11 +6,11 @@ A Claude Code plugin marketplace by **Gufran Khurshid**.
 | --- | --- |
 | [knowledge-graph-explorer](plugins/knowledge-graph-explorer) | Turns any topic, story, process or field into an interactive, expandable knowledge graph page with simple explanations. |
 
-![Jurassic Park knowledge graph](plugins/knowledge-graph-explorer/screenshots/jurassic-park.png)
+![Jurassic Park knowledge graph](docs/screenshots/jurassic-park.png)
 
 | Sholay | Algonquin Park food web |
 | --- | --- |
-| ![Sholay knowledge graph](plugins/knowledge-graph-explorer/screenshots/sholay.png) | ![Algonquin Park food web](plugins/knowledge-graph-explorer/screenshots/algonquin-food-web.png) |
+| ![Sholay knowledge graph](docs/screenshots/sholay.png) | ![Algonquin Park food web](docs/screenshots/algonquin-food-web.png) |
 
 ## Install in Claude Code
 

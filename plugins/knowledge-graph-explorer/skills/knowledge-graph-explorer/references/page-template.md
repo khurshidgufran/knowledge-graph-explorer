@@ -1,3 +1,10 @@
+# Page template
+
+The HTML page every knowledge graph is built from. You don't copy or edit this by hand: the build script reads the code block below, fills in the title, subtitle, note and search text, and puts the graph's JSON into the `kgdata` block.
+
+What the page does: draws the graph with D3 7.9.0 from cdnjs.cloudflare.com, loads the Hanken Grotesk font from Google Fonts, and, only when it is published as a Claude artifact with the `sample` and `artifact` capabilities, asks Claude for new nodes (Expand) or answers (Ask Claude) and saves expanded nodes into the page itself. It sends nothing anywhere else.
+
+````html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -424,3 +431,4 @@ build();draw();center();
 </script>
 </body>
 </html>
+````

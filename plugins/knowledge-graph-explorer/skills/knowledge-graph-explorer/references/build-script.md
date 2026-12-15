@@ -1,7 +1,14 @@
-#!/usr/bin/env python3
-"""Validate a knowledge-graph JSON file and render it into the explorer template.
+# Build script
 
-Usage: python3 build.py graph.json output.html
+The Python script that checks a graph's JSON and builds the explorer page from it. When you build a graph, copy the code block below exactly into a file named `build_graph.py` in your working folder (not in the skill folder), then run it as `SKILL.md` describes. It uses only Python's standard library and makes no network requests.
+
+````python
+"""Validate a knowledge-graph JSON file and render it into the explorer page.
+
+Usage: python3 build_graph.py graph.json output.html SKILL_DIR
+
+SKILL_DIR is this skill's folder. The page template is read from the html code
+block in SKILL_DIR/references/page-template.md.
 """
 import html
 import json
@@ -9,7 +16,6 @@ import re
 import sys
 from pathlib import Path
 
-TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "template.html"
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
@@ -102,13 +108,22 @@ def validate(d):
     print(f"ok: {len(ids)} nodes, {len(d['edges'])} edges, {len(groups)} groups")
 
 
+def load_template(skill_dir):
+    md = (Path(skill_dir) / "references" / "page-template.md").read_text()
+    m = re.search(r"^````html\n(.*?)\n````$", md, re.S | re.M)
+    if not m:
+        print("Could not find the html code block in references/page-template.md", file=sys.stderr)
+        sys.exit(1)
+    return m.group(1) + "\n"
+
+
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         print(__doc__)
         sys.exit(2)
     data = json.loads(Path(sys.argv[1]).read_text())
     validate(data)
-    out = TEMPLATE.read_text()
+    out = load_template(sys.argv[3])
     e = lambda k, default="": html.escape(str(data.get(k, default)), quote=True)
     out = (out.replace("__TITLE__", e("title"))
               .replace("__SEARCH__", e("search", data["title"]))
@@ -123,3 +138,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+````
