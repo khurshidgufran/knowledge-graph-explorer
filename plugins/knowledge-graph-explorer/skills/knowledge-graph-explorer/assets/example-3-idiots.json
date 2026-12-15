@@ -1,0 +1,417 @@
+{
+ "title": "3 Idiots story explorer",
+ "heading": "3 Idiots, as a story network",
+ "subtitle": "Every character, place and idea from the film, linked by what happens between them. Drag nodes to rearrange, scroll or pinch to zoom, and click anything to read its story and follow its connections.",
+ "note": "Plot summary written from the 2009 film. Contains spoilers.",
+ "search": "An interactive knowledge graph of the film 3 Idiots: characters, places and themes as a draggable force-directed network, filterable by entity type and by timeline. Click a node to read about it and walk its connections.",
+ "start": "rancho",
+ "groups": {
+  "hero": {
+   "label": "Protagonist",
+   "color": "#3b7bea"
+  },
+  "rival": {
+   "label": "Rival or authority",
+   "color": "#e0457b"
+  },
+  "ally": {
+   "label": "Ally or catalyst",
+   "color": "#11a39b"
+  },
+  "place": {
+   "label": "Location",
+   "color": "#e9a31b"
+  },
+  "idea": {
+   "label": "Theme or object",
+   "color": "#8b6cf0"
+  }
+ },
+ "entityFilters": [
+  {
+   "label": "Characters",
+   "groups": [
+    "hero",
+    "rival",
+    "ally"
+   ]
+  },
+  {
+   "label": "Places and themes",
+   "groups": [
+    "place",
+    "idea"
+   ]
+  }
+ ],
+ "facet": {
+  "label": "Timeline",
+  "values": {
+   "college": "College flashbacks",
+   "present": "Present-day search"
+  }
+ },
+ "nodes": [
+  {
+   "id": "rancho",
+   "name": "Rancho",
+   "group": "hero",
+   "icon": "💡",
+   "aka": "Ranchoddas Shamaldas Chanchad, really Phunsukh Wangdu",
+   "desc": "The curious, fearless engineering student who questions rote learning and pushes everyone around him to chase excellence instead of marks. Ten years later his friends discover his real identity: Phunsukh Wangdu, a gardener's son who studied in place of his employer's son."
+  },
+  {
+   "id": "farhan",
+   "name": "Farhan",
+   "group": "hero",
+   "icon": "📷",
+   "aka": "Farhan Qureshi, the narrator",
+   "desc": "Tells the story. He studies engineering to fulfil his father's dream while his real love is wildlife photography. With Rancho's nudge he finally tells his father the truth and becomes a photographer."
+  },
+  {
+   "id": "raju",
+   "name": "Raju",
+   "group": "hero",
+   "icon": "🙏",
+   "aka": "Raju Rastogi",
+   "desc": "Comes from a struggling family and is ruled by fear, wearing rings and praying for good results. He learns to face life honestly, walks into a job interview without fear and lands the job."
+  },
+  {
+   "id": "virus",
+   "name": "Virus",
+   "group": "rival",
+   "icon": "⏱️",
+   "aka": "Viru Sahastrabuddhe, director of ICE",
+   "desc": "The rigid director of the college who believes life is a race and only the winners count. He clashes with Rancho at every turn, but after Rancho helps deliver his grandchild he comes to respect him."
+  },
+  {
+   "id": "chatur",
+   "name": "Chatur",
+   "group": "rival",
+   "icon": "📚",
+   "aka": "Chatur Ramalingam, nicknamed Silencer",
+   "desc": "A rote learner who memorises everything without understanding it. He bets Rancho that in ten years he will be more successful, then returns to collect, only to find Rancho is the famous scientist he is trying to do business with."
+  },
+  {
+   "id": "pia",
+   "name": "Pia",
+   "group": "ally",
+   "icon": "🩺",
+   "aka": "Pia Sahastrabuddhe",
+   "desc": "Virus's younger daughter, a medical student. She falls for Rancho despite her father, and in the present day leaves her own wedding to find him in Ladakh."
+  },
+  {
+   "id": "mona",
+   "name": "Mona",
+   "group": "ally",
+   "icon": "👶",
+   "aka": "Pia's elder sister",
+   "desc": "Goes into labour during a storm and power cut. Rancho and the friends help deliver her baby using an improvised vacuum-cleaner device and a car battery, the moment that changes Virus's heart."
+  },
+  {
+   "id": "suhas",
+   "name": "Suhas",
+   "group": "ally",
+   "icon": "🏷️",
+   "aka": "Pia's fiance",
+   "desc": "A status-obsessed fiance who keeps price tags on his things. He shows the kind of value system Rancho rejects."
+  },
+  {
+   "id": "joy",
+   "name": "Joy Lobo",
+   "group": "ally",
+   "icon": "🛸",
+   "aka": "Senior student",
+   "desc": "A gifted student whose drone project and graduation are blocked by Virus over a missed deadline. His death shakes the friends and shows the human cost of the college's pressure."
+  },
+  {
+   "id": "milli",
+   "name": "Millimeter",
+   "group": "ally",
+   "icon": "📏",
+   "aka": "The hostel errand boy",
+   "desc": "A young boy who runs errands at the hostel. Rancho encourages him to keep learning, and he grows up confident and resourceful."
+  },
+  {
+   "id": "ffather",
+   "name": "Farhan's father",
+   "group": "ally",
+   "icon": "👨",
+   "desc": "Has planned an engineering career for Farhan since birth. When Farhan finally speaks honestly, he lets his son follow photography."
+  },
+  {
+   "id": "realr",
+   "name": "Real Ranchoddas",
+   "group": "rival",
+   "icon": "💼",
+   "aka": "Son of the wealthy Chanchad family",
+   "desc": "The heir whose name and degree Phunsukh Wangdu used. He took the certificate while the gardener's son did the studying, a deal Farhan and Raju uncover in Shimla."
+  },
+  {
+   "id": "ice",
+   "name": "ICE",
+   "group": "place",
+   "icon": "🏫",
+   "aka": "Imperial College of Engineering",
+   "desc": "The elite engineering college where the friends meet. It prizes marks, ranks and speed over understanding."
+  },
+  {
+   "id": "shimla",
+   "name": "Shimla",
+   "group": "place",
+   "icon": "🏔️",
+   "aka": "The Chanchad family home",
+   "desc": "Where Farhan and Raju go looking for Rancho and instead find the real Ranchoddas, learning the truth about his identity."
+  },
+  {
+   "id": "ladakh",
+   "name": "Ladakh school",
+   "group": "place",
+   "icon": "🔧",
+   "aka": "Phunsukh Wangdu's school",
+   "desc": "The school Rancho runs, where children learn by building things. The friends, Pia and Chatur all end up here in the final scene."
+  },
+  {
+   "id": "excel",
+   "name": "Chase excellence",
+   "group": "idea",
+   "icon": "⭐",
+   "aka": "Core philosophy",
+   "desc": "Rancho's belief that if you pursue excellence, success will follow on its own."
+  },
+  {
+   "id": "aiw",
+   "name": "All izz well",
+   "group": "idea",
+   "icon": "❤️",
+   "aka": "Rancho's motto",
+   "desc": "A phrase Rancho uses to calm a frightened heart, even when the problem is not yet solved."
+  },
+  {
+   "id": "pen",
+   "name": "Astronaut pen",
+   "group": "idea",
+   "icon": "🖊️",
+   "aka": "Virus's prized pen",
+   "desc": "A pen Virus has kept for a student as good as he was. He finally gives it to Rancho."
+  }
+ ],
+ "edges": [
+  {
+   "s": "rancho",
+   "t": "farhan",
+   "l": "best friends with",
+   "f": "all"
+  },
+  {
+   "s": "rancho",
+   "t": "raju",
+   "l": "best friends with",
+   "f": "all"
+  },
+  {
+   "s": "farhan",
+   "t": "raju",
+   "l": "best friends with",
+   "f": "all"
+  },
+  {
+   "s": "rancho",
+   "t": "ice",
+   "l": "studies at",
+   "f": "college"
+  },
+  {
+   "s": "farhan",
+   "t": "ice",
+   "l": "studies at",
+   "f": "college"
+  },
+  {
+   "s": "raju",
+   "t": "ice",
+   "l": "studies at",
+   "f": "college"
+  },
+  {
+   "s": "chatur",
+   "t": "ice",
+   "l": "studies at",
+   "f": "college"
+  },
+  {
+   "s": "joy",
+   "t": "ice",
+   "l": "studies at",
+   "f": "college"
+  },
+  {
+   "s": "virus",
+   "t": "ice",
+   "l": "runs",
+   "f": "college"
+  },
+  {
+   "s": "virus",
+   "t": "rancho",
+   "l": "clashes with",
+   "f": "college"
+  },
+  {
+   "s": "virus",
+   "t": "raju",
+   "l": "pressures to inform on Rancho",
+   "f": "college"
+  },
+  {
+   "s": "virus",
+   "t": "joy",
+   "l": "blocks graduation of",
+   "f": "college"
+  },
+  {
+   "s": "rancho",
+   "t": "joy",
+   "l": "helps finish drone for",
+   "f": "college"
+  },
+  {
+   "s": "virus",
+   "t": "pia",
+   "l": "father of",
+   "f": "all"
+  },
+  {
+   "s": "mona",
+   "t": "pia",
+   "l": "sister of",
+   "f": "all"
+  },
+  {
+   "s": "rancho",
+   "t": "pia",
+   "l": "falls in love with",
+   "f": "all"
+  },
+  {
+   "s": "pia",
+   "t": "suhas",
+   "l": "engaged to",
+   "f": "all"
+  },
+  {
+   "s": "rancho",
+   "t": "mona",
+   "l": "helps deliver baby of",
+   "f": "college"
+  },
+  {
+   "s": "rancho",
+   "t": "milli",
+   "l": "mentors",
+   "f": "college"
+  },
+  {
+   "s": "chatur",
+   "t": "rancho",
+   "l": "makes 10-year bet against",
+   "f": "all"
+  },
+  {
+   "s": "rancho",
+   "t": "realr",
+   "l": "studies under the name of",
+   "f": "all"
+  },
+  {
+   "s": "realr",
+   "t": "shimla",
+   "l": "lives in",
+   "f": "present"
+  },
+  {
+   "s": "farhan",
+   "t": "shimla",
+   "l": "searches for Rancho in",
+   "f": "present"
+  },
+  {
+   "s": "raju",
+   "t": "shimla",
+   "l": "searches for Rancho in",
+   "f": "present"
+  },
+  {
+   "s": "farhan",
+   "t": "ladakh",
+   "l": "finds Rancho at",
+   "f": "present"
+  },
+  {
+   "s": "raju",
+   "t": "ladakh",
+   "l": "finds Rancho at",
+   "f": "present"
+  },
+  {
+   "s": "pia",
+   "t": "ladakh",
+   "l": "reunites with Rancho at",
+   "f": "present"
+  },
+  {
+   "s": "chatur",
+   "t": "ladakh",
+   "l": "seeks deal with Wangdu at",
+   "f": "present"
+  },
+  {
+   "s": "rancho",
+   "t": "ladakh",
+   "l": "founds",
+   "f": "present"
+  },
+  {
+   "s": "farhan",
+   "t": "pia",
+   "l": "brings from her wedding",
+   "f": "present"
+  },
+  {
+   "s": "ffather",
+   "t": "farhan",
+   "l": "father of",
+   "f": "all"
+  },
+  {
+   "s": "rancho",
+   "t": "ffather",
+   "l": "inspires Farhan to talk to",
+   "f": "college"
+  },
+  {
+   "s": "rancho",
+   "t": "excel",
+   "l": "embodies",
+   "f": "all"
+  },
+  {
+   "s": "rancho",
+   "t": "aiw",
+   "l": "teaches",
+   "f": "college"
+  },
+  {
+   "s": "virus",
+   "t": "pen",
+   "l": "treasures",
+   "f": "college"
+  },
+  {
+   "s": "pen",
+   "t": "rancho",
+   "l": "given to",
+   "f": "college"
+  }
+ ]
+}

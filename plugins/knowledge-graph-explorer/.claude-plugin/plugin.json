@@ -1,0 +1,9 @@
+{
+  "name": "knowledge-graph-explorer",
+  "displayName": "Knowledge Graph Explorer",
+  "description": "Turns any topic, story, process or field into an interactive knowledge graph page with emoji nodes, filters, simple explanations and an Expand button that grows the graph on demand.",
+  "version": "1.2.0",
+  "author": { "name": "Gufran Khurshid" },
+  "license": "MIT",
+  "keywords": ["knowledge-graph", "visualization", "learning", "concept-map", "education"]
+}

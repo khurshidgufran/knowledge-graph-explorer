@@ -1,0 +1,12 @@
+{
+  "name": "gufran-khurshid-plugins",
+  "description": "Plugins by Gufran Khurshid",
+  "owner": { "name": "Gufran Khurshid" },
+  "plugins": [
+    {
+      "name": "knowledge-graph-explorer",
+      "source": "./plugins/knowledge-graph-explorer",
+      "description": "Turn any topic into an interactive, expandable knowledge graph page."
+    }
+  ]
+}
