@@ -4,7 +4,7 @@ description: Builds an interactive knowledge graph page for any topic, story, fi
 license: MIT
 metadata:
   author: Gufran Khurshid
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Knowledge graph explorer
@@ -39,11 +39,7 @@ The page is generic. You only write one JSON file of graph data; a small build s
 
 4. **Write the JSON** to a file in the working directory (schema below), then build:
    - Read `references/build-script.md` and write its Python code block, exactly as it is, to `build_graph.py` in your working directory. Do this once per session.
-   - Run it with the graph file, the output file and this skill's folder:
-     ```bash
-     python3 build_graph.py graph.json "<Topic> knowledge graph.html" <skill-dir>
-     ```
-     The script reads the page template from `<skill-dir>/references/page-template.md` itself, so never copy the template by hand.
+   - Run that script with Python 3, giving it three arguments in this order: the graph JSON file, the output HTML file name (for example "Water cycle knowledge graph.html"), and the path of this skill's folder. It reads the page template from this skill's `references/page-template.md` itself, so never copy the template by hand.
    The script stops with a list of errors (unknown ids, missing labels, bad colours) and prints warnings for isolated nodes or duplicate pairs. Fix and rerun until it prints `ok`.
 
 5. **Publish it** as an artifact (publish the HTML file with the artifact tool, a short title, icon `graph`). Then turn on the Expand button by declaring the page's capabilities with the artifact tool: `declare_capabilities` with `{"sample": {}, "artifact": {}}` and the version the publish returned (call `read_declaration` first if the tool asks). `sample` lets the page ask Claude for new nodes; `artifact` lets it save them into the page. When republishing a page that already has them, keep the declaration as it is. If no artifact tool exists, send the HTML file to the user instead; Expand is then hidden. Reply with one line on what the graph covers, its central finding or structure, and any facts that came from memory rather than sources. If you researched, list your sources.

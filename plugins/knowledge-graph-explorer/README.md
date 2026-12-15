@@ -6,11 +6,7 @@ Turns any topic into an interactive knowledge graph page: a story or film, a sci
 
 ## Install
 
-In Claude Code:
-
-```
-/plugin install knowledge-graph-explorer --marketplace khurshidgufran/knowledge-graph-explorer
-```
+Add it from the Claude directory, or see the repository README for other ways to install it.
 
 ## Screenshots
 
