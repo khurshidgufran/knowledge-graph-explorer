@@ -4,7 +4,7 @@ description: Builds an interactive knowledge graph page for any topic, story, fi
 license: MIT
 metadata:
   author: Gufran Khurshid
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Knowledge graph explorer
@@ -100,5 +100,6 @@ No changes are needed for these. They are listed here so you can describe the pa
 - **Ask Claude** (through the page's `sample` capability) has a text box and three starter questions ("Why does it matter?", "Give me an example", "Explain it more simply"). It sends Claude the node's text, key facts and connections plus the reader's question, and streams back a 2 to 5 sentence plain-language answer, keeping the last few questions as context for follow-ups. Answers last for the visit and are not saved into the page.
 - The card's **+ Expand** button asks Claude (through the page's `sample` capability) for 3 to 5 new nodes that deepen that node: parts, examples, causes, effects or details, each with its own explanation, props and links to the expanded node and other existing nodes. The new nodes appear next to it at once, with an Undo link, and the page saves them into its own data (through the `artifact` capability), so the graph stays expanded for everyone who opens it. Added nodes say which node they came from. The button is hidden where the page cannot ask Claude; where it can ask but not save, the additions last for that visit only. It has a close button, and Escape also closes it.
 - Entity filters dim non-matching nodes. Facet filters hide edges from other facet values, plus any nodes left isolated.
+- A compact header: the title in regular-size bold type, with a ▾ button that folds away the subtitle, note and filters to give the graph more room. Each viewer's choice is remembered in their browser.
 - Search, an "All edge labels" toggle, Recenter and Reset layout buttons, and a legend.
 - Light and dark themes, phone layout and keyboard access.

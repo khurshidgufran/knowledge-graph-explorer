@@ -26,8 +26,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </head>
 <body>
 <style>
-header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
-h1{font-weight:300;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px}
+header{max-width:1240px;margin:0 auto;padding:12px 16px 4px}
+.hrow{display:flex;align-items:center;gap:8px}
+.htog{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;line-height:1;color:var(--mute)}
+#hbody{margin-top:4px}
+body.hc .stage{height:min(80vh,760px)}
+h1{font-weight:600;font-size:17px;line-height:1.35;margin:0}
 .sub{color:var(--mute);margin:0;max-width:68ch}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
 .bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px}
@@ -38,7 +42,8 @@ h1{font-weight:300;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8p
 #q{min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);width:180px;font-size:13px}
 </style>
 <header>
-  <h1>__HEADING__</h1>
+  <div class="hrow"><h1>__HEADING__</h1><button id="htog" class="htog" type="button" aria-expanded="true" aria-controls="hbody" aria-label="Hide description and filters">▾</button></div>
+  <div id="hbody">
   <p class="sub">__SUBTITLE__</p>
   <p class="note">__NOTE__</p>
   <div class="bar">
@@ -49,7 +54,9 @@ h1{font-weight:300;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8p
       <datalist id="names"></datalist>
     </div>
   </div>
+</div>
 </header>
+<script>{const b=document.getElementById("htog"),h=document.getElementById("hbody");const set=c=>{h.hidden=c;document.body.classList.toggle("hc",c);b.setAttribute("aria-expanded",String(!c));b.setAttribute("aria-label",c?"Show description and filters":"Hide description and filters");b.textContent=c?"▸":"▾";try{localStorage.setItem("kg-header-collapsed",c?"1":"0")}catch(e){}};let c=false;try{c=localStorage.getItem("kg-header-collapsed")==="1"}catch(e){}set(c);b.addEventListener("click",()=>set(!h.hidden))}</script>
 
 <style>
 main{max-width:1240px;margin:0 auto;padding:12px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
