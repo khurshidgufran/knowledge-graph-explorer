@@ -269,16 +269,17 @@ function card(){
   const qs=QA[n.id]||[];
   const cl=visibleEdges().filter(e=>e.s===n.id||e.t===n.id).map(e=>{const out=e.s===n.id,o=byId[out?e.t:e.s];return`<li><button data-go="${esc(o.id)}"><b>${o.icon?esc(o.icon)+" ":""}${esc(o.name)}</b><small>${esc(out?n.name+" "+e.l+" "+o.name:o.name+" "+e.l+" "+n.name)}</small></button></li>`}).join("");
   const cn=cl?sec("cn","Connections",`<ul class="cx">${cl}</ul>`):"";
+  const xt=SAMPLE?sec("xt","Expand with your own focus",`<form id="xpf" autocomplete="off"><input id="xpq" type="text" maxlength="200" placeholder="e.g. real-world uses, key people" aria-label="What should Claude add about ${esc(n.name)}?" value="${esc(xDraft[n.id]||"")}" ${busy?"disabled":""}><button type="submit" ${busy?"disabled":""}>${busyHere?"…":"+ Expand"}</button></form>`):"";
   const qa=SAMPLE?sec("qa","Ask Claude",`${qs.map((x,i)=>`<div class="qa"><p class="q">${esc(x.q)}</p><p class="a${x.pending&&!x.a?" wait":""}"${i===qs.length-1&&x.pending?' id="qa-live"':""}>${x.pending&&!x.a?"Thinking…":esc(x.a)}</p></div>`).join("")}${qs.length?"":`<div class="chips">${["Why does it matter?","Give me an example","Explain it more simply"].map(c=>`<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join("")}</div>`}<form id="askf" autocomplete="off"><input id="askq" type="text" maxlength="300" placeholder="Ask about ${esc(n.name)}" aria-label="Ask Claude a question about ${esc(n.name)}" value="${esc(qDraft[n.id]||"")}"><button type="submit" ${asking?"disabled":""}>${asking?"…":"Ask"}</button></form>`):"";
-  const hadFocus=document.activeElement&&document.activeElement.id==="askq";
+  const fid=document.activeElement&&document.activeElement.id;const hadFocus=fid==="askq"||fid==="xpq";
   CARD.classList.toggle("min",cardMin);
-  CARD.innerHTML=`<div class="hd"><span class="ic" aria-hidden="true">${n.icon?esc(n.icon):""}</span><div class="tt" id="ctt"><h4>${esc(n.name)}</h4><span class="ty" style="color:${esc(g.color)}">${esc(g.label)}</span></div><button class="mn" id="cmin" aria-expanded="${!cardMin}" aria-label="${cardMin?"Expand details":"Collapse details"}">${cardMin?"\u25B4":"\u25BE"}</button><button class="x" id="cx" aria-label="Close details">✕</button></div>${cardMin?"":`${n.aka?`<p class="ak">${esc(n.aka)}</p>`:""}${sec("ex","In simple terms",simple)}${pr}${cn}${qa}${n.by&&byId[n.by]?`<p class="by">Added by expanding ${esc(byId[n.by].name)}</p>`:""}<div class="ft"><span>${k} connection${k===1?"":"s"}</span><span class="acts">${SAMPLE?`<button id="xp" class="xp" ${busy?"disabled":""}>${busyHere?"Expanding…":"+ Expand"}</button>`:""}</span></div><p class="st" id="xst" aria-live="polite">${stMsg.id===n.id?stMsg.html:""}</p>`}`;
+  CARD.innerHTML=`<div class="hd"><span class="ic" aria-hidden="true">${n.icon?esc(n.icon):""}</span><div class="tt" id="ctt"><h4>${esc(n.name)}</h4><span class="ty" style="color:${esc(g.color)}">${esc(g.label)}</span></div><button class="mn" id="cmin" aria-expanded="${!cardMin}" aria-label="${cardMin?"Expand details":"Collapse details"}">${cardMin?"\u25B4":"\u25BE"}</button><button class="x" id="cx" aria-label="Close details">✕</button></div>${cardMin?"":`${n.aka?`<p class="ak">${esc(n.aka)}</p>`:""}${sec("ex","In simple terms",simple)}${pr}${cn}${qa}${xt}${n.by&&byId[n.by]?`<p class="by">Added by expanding ${esc(byId[n.by].name)}</p>`:""}<div class="ft"><span>${k} connection${k===1?"":"s"}</span><span class="acts">${SAMPLE?`<button id="xp" class="xp" ${busy?"disabled":""}>${busyHere?"Expanding…":"+ Expand"}</button>`:""}</span></div><p class="st" id="xst" aria-live="polite">${stMsg.id===n.id?stMsg.html:""}</p>`}`;
   CARD.hidden=false;
-  if(hadFocus&&!cardMin){const i=document.getElementById("askq");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+  if(hadFocus&&!cardMin){const i=document.getElementById(fid);if(i&&!i.disabled){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 }
 let SAMPLE=null,ART=null,busy=null,stMsg={},lastAdd=null;
 let cardMin=false,asking=false;
-const OPEN={ex:true,kf:true,cn:false,qa:true},QA={},qDraft={};
+const OPEN={ex:true,kf:true,cn:false,qa:true,xt:true},QA={},qDraft={},xDraft={};
 async function ask(id,q){
   if(!SAMPLE||asking||!q)return;
   asking=true;qDraft[id]="";OPEN.qa=true;
@@ -314,9 +315,10 @@ if(window.claude&&claude.use){
 }
 const slug=v=>String(v||"").toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"node";
 const nbText=n=>E.filter(e=>e.s===n.id||e.t===n.id).map(e=>`${byId[e.s].name} ${e.l} ${byId[e.t].name}`).join("; ");
-async function expand(id){
+async function expand(id,focus){
+  focus=String(focus||"").trim().slice(0,200);
   if(busy||!SAMPLE)return;
-  busy=id;setSt(id,"Asking Claude for related ideas. This can take up to a minute.");
+  busy=id;setSt(id,focus?"Asking Claude to expand on: "+esc(focus)+". This can take up to a minute.":"Asking Claude for related ideas. This can take up to a minute.");
   const n=byId[id];
   const prompt=`You are extending an interactive knowledge graph titled "${DATA.title}". ${DATA.subtitle||""}
 Node to expand: ${JSON.stringify({id:n.id,name:n.name,group:n.group,aka:n.aka||"",desc:n.desc||""})}
@@ -325,7 +327,8 @@ All existing nodes (id: name): ${N.map(x=>x.id+": "+x.name).join(", ")}
 Allowed groups (key: meaning): ${Object.entries(GR).map(([k,g])=>k+": "+g.label).join(", ")}
 Allowed values for each edge's "f": ${["all",...FK].join(", ")}${FACET?` (they mean: ${FK.map(k=>k+" = "+FACET.values[k]).join(", ")})`:""}
 
-Add 3 to 5 NEW nodes that deepen understanding of "${n.name}": its parts, examples, causes, effects, steps or key details. Do not repeat or rename existing nodes. Be accurate: for a film, book or real event, stay true to it and invent nothing; for a practical topic, give sound, practical advice.
+${focus?`The reader asked to expand this node with a focus: "${focus}". Every new node must be about that focus as it relates to "${n.name}". If the focus has nothing to do with "${n.name}" or this graph, reply with {"nodes":[],"edges":[]}.
+`:""}Add 3 to 5 NEW nodes that deepen understanding of "${n.name}"${focus?" along that focus":""}: its parts, examples, causes, effects, steps or key details. Do not repeat or rename existing nodes. Be accurate: for a film, book or real event, stay true to it and invent nothing; for a practical topic, give sound, practical advice.
 Reply with JSON only, in this shape:
 {"nodes":[{"id":"short-lowercase-id","name":"1 to 3 words","group":"one allowed group key","icon":"one generic emoji","aka":"short alias or role","desc":"1 or 2 plain sentences","explain":"3 or 4 short sentences in very simple words that a 12-year-old would understand","props":{"Label":"short value"}}],"edges":[{"s":"id","t":"id","l":"short verb phrase that reads as a sentence from s to t","f":"allowed value"}]}
 Give each node 2 to 4 props (labels of 1 to 3 words, values under 40 characters). Link every new node to "${n.id}", and also to other existing nodes where it truly fits. Use generic emoji only, never one meant to show a real person or a known character.`;
@@ -341,7 +344,7 @@ Give each node 2 to 4 props (labels of 1 to 3 words, values under 40 characters)
     const c=err&&err.code;
     if(c==="not_granted"){SAMPLE=null;setSt(id,"Expanding isn't available in this view.")}
     else if(c==="rate_limited")setSt(id,"Claude is busy right now. Try again in a minute.");
-    else setSt(id,"Couldn't expand this node. Try again.");
+    else setSt(id,err&&err.message==="empty"&&focus?"Claude found nothing to add for that focus. Try wording it differently.":"Couldn't expand this node. Try again.");
   }
 }
 function merge(r,id){
@@ -393,8 +396,8 @@ async function save(id){
     setSt(id,(stMsg.html||"")+(c==="not_writer"||c==="not_granted"?" Shown for you only: you can't save changes to this page.":" Couldn't save, so it will reset when you reload."));
   }
 }
-CARD.addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("askq");const v=(i?i.value:"").trim();if(v)ask(S.sel,v)});
-CARD.addEventListener("input",e=>{if(e.target.id==="askq")qDraft[S.sel]=e.target.value});
+CARD.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="xpf"){const x=document.getElementById("xpq");const f=(x?x.value:"").trim();if(f){xDraft[S.sel]="";expand(S.sel,f)}return}const i=document.getElementById("askq");const v=(i?i.value:"").trim();if(v)ask(S.sel,v)});
+CARD.addEventListener("input",e=>{if(e.target.id==="askq")qDraft[S.sel]=e.target.value;else if(e.target.id==="xpq")xDraft[S.sel]=e.target.value});
 CARD.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)OPEN[k]=e.target.open},true);
 CARD.addEventListener("click",e=>{
   const go=e.target.closest("[data-go]");
@@ -407,7 +410,7 @@ CARD.addEventListener("click",e=>{
   else if(e.target.closest("#cx")){cardOpen=false;CARD.hidden=true}
   else if(e.target.closest("#more")){P.scrollIntoView({behavior:"smooth",block:"start"});P.focus?.()}
 });
-document.addEventListener("keydown",e=>{if(e.key!=="Escape"||CARD.hidden)return;if(document.activeElement&&document.activeElement.id==="askq"){document.activeElement.blur();return}cardOpen=false;CARD.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||CARD.hidden)return;if(document.activeElement&&(document.activeElement.id==="askq"||document.activeElement.id==="xpq")){document.activeElement.blur();return}cardOpen=false;CARD.hidden=true});
 
 const P=document.getElementById("panel");
 function panel(){

@@ -30,6 +30,7 @@ Add it from the Claude directory, or see the repository README for other ways to
 - **Ask Claude** in the card: type any question about the node, or tap a starter question, and get a short, simple answer.
 - The card and its sections fold away, so you can keep the graph clear.
 - **+ Expand** asks Claude for 3 to 5 new nodes that go deeper into the clicked node, adds them to the graph with an Undo link, and saves them into the page.
+- **Expand with your own focus:** type what you want added about a node, such as "real-world uses", and Claude adds nodes about exactly that.
 - A compact header that folds away with one click, leaving more room for the graph.
 - Light and dark themes, a phone layout and keyboard access.
 
